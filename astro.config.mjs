@@ -62,9 +62,13 @@ export default defineConfig({
 				? { src: './src/assets/logo-white.png', alt: 'Radial Timeline' }
 				: { light: './src/assets/logo-black.png', dark: './src/assets/logo-white.png', alt: 'Radial Timeline' },
 			// Satoshi comes from Fontshare in this prototype, as on the newsletter; a launch would self-host it.
-			head: THEME === 'paper'
-				? [{ tag: 'link', attrs: { rel: 'stylesheet', href: 'https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap' } }, ...kaliceRemoteHead]
-				: [],
+			// search-from-link.js: ?search=<words> opens the search box with those words (public/search-from-link.js).
+			head: [
+				{ tag: 'script', attrs: { src: '/search-from-link.js', defer: true } },
+				...(THEME === 'paper'
+					? [{ tag: 'link', attrs: { rel: 'stylesheet', href: 'https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap' } }, ...kaliceRemoteHead]
+					: []),
+			],
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/EricRhysTaylor/radial-timeline' }],
 			plugins: [starlightSidebarTopics(topics)],
 			customCss: [

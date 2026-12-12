@@ -150,7 +150,9 @@ h1#_top {
 :root:not([data-theme='light']) .sl-markdown-content .starlight-aside__title { color: var(--rt-accent); }
 
 /* Images and mockups sit on paper: warm shadows, the website's hairline */
-.sl-markdown-content img:not(.not-content *) { border-color: var(--rt-line); box-shadow: 0 8px 24px rgb(60 48 30 / 0.1); }
+/* A drop shadow follows the picture's own rounded corners; a box shadow would follow the 8px box. */
+.sl-markdown-content img:not(.not-content *, a *) { filter: drop-shadow(0 8px 24px rgb(60 48 30 / 0.1)); }
+.sl-markdown-content a:not(.not-content *) img { border-color: var(--rt-line); box-shadow: 0 8px 24px rgb(60 48 30 / 0.1); }
 .rt-tag { background: var(--rt-accent); color: var(--rt-surface); letter-spacing: 0.1em; }
 :root[data-theme='light'] .rt-mock .pane { box-shadow: 0 10px 30px rgb(60 48 30 / 0.16); }
 

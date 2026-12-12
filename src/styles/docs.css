@@ -180,7 +180,13 @@ header.header { border-bottom-color: var(--rt-line); }
 
 /* Images and the wiki's own HTML. Inline styles are stripped at sync, as GitHub does,
    so these rules style the same structure GitHub renders. Mockups opt out (.not-content). */
-.sl-markdown-content img:not(.not-content *) { border-radius: 8px; border: 1px solid var(--rt-line); }
+/* Wiki pictures have their own rounded corners, cut on the app's curve (the plugin's
+   release-notes-guide.md, "Rounded corners"). A border line here would follow this 8px
+   curve instead and leave a dark sliver in each corner, so pictures get no border.
+   The 8px rounding still rounds a square picture and hides inside a rounded one.
+   Video thumbnails, inside links, are square and keep a border for their hover. */
+.sl-markdown-content img:not(.not-content *) { border-radius: 8px; }
+.sl-markdown-content a:not(.not-content *) img { border: 1px solid var(--rt-line); }
 .sl-markdown-content p[align='center'] { text-align: center; }
 
 /* Video links: a thumbnail card with a play mark and a quiet two-line caption */
